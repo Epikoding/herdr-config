@@ -1,0 +1,9 @@
+# 허용한 것만 올린다. 이 폴더에는 로그, 소켓, 세션 기록, 다른 사람이 만든 플러그인이 함께 있다.
+/*
+!/.gitignore
+!/README.md
+!/config.toml
+!/bin/
+!/tests/
+.DS_Store
+__pycache__/

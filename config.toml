@@ -1,0 +1,155 @@
+onboarding = false
+
+[keys]
+prefix = "ctrl+space"
+split_vertical = "prefix+percent"
+split_horizontal = "prefix+double_quote"
+rename_pane = "prefix+t"
+rename_tab = "prefix+comma"
+rename_workspace = "prefix+$"
+detach = "prefix+d"
+workspace_picker = "prefix+s"   # 내장 선택창. prefix+w 는 아래 미리보기 팝업(workspace-picker.sh)
+new_worktree = ""   # 안 쓰는 기능 — 키 해제(사이드바 메뉴로는 여전히 가능)
+settings = "prefix+shift+s"
+reload_config = "prefix+r"
+resize_mode = "prefix+shift+r"
+edit_scrollback = "prefix+shift+e"
+zoom = "prefix+shift+z"
+close_pane = "prefix+shift+x"
+close_tab = "prefix+ampersand"
+cycle_pane_next = "prefix+o"
+open_notification_target = "prefix+shift+o"
+focus_pane_left = ["prefix+h", "ctrl+alt+h"]
+focus_pane_down = ["prefix+j", "ctrl+alt+j"]
+focus_pane_up = ["prefix+k", "ctrl+alt+k"]
+focus_pane_right = ["prefix+l", "ctrl+alt+l"]
+last_pane = "prefix+shift+l"
+next_agent = "prefix+alt+a"
+previous_agent = "prefix+shift+a"
+focus_agent = "prefix+alt+1..9"
+
+[[keys.command]]
+key = "prefix+y"
+type = "shell"
+command = "$HOME/.config/herdr/bin/copy-pane-id.sh"   # OSC 52 로 바깥 터미널 클립보드에(SSH 접속에서도 됨). pbcopy 만으로는 SSH 세션 pasteboard 에 갇힌다(2026-09-02)
+description = "pane 좌표 복사"
+
+[[keys.command]]
+key = "prefix+w"
+type = "popup"
+command = "$HOME/.config/herdr/bin/workspace-picker.sh"
+description = "워크스페이스 선택(미리보기)"
+width = 110
+height = 18
+
+[[keys.command]]
+key = "prefix+x"
+type = "popup"
+command = "$HOME/.config/herdr/bin/kill-pane-confirm.sh"
+description = "pane 종료(확인)"
+width = 64   # 60→64: 좌우 2셀(약 17px)씩 여유. 1셀≈8px(Sarasa Fixed K 14pt) (2026-09-06)
+height = 4   # herdr 0.8.2 최소값(popup_size.rs .max(4) — 테두리 2 + 본문 2). 3을 줘도 4로 올라가 본문 1줄은 불가 (2026-09-06)
+
+[[keys.command]]
+key = "prefix+colon"
+type = "popup"
+command = "$HOME/.config/herdr/bin/command-prompt.sh"
+description = "herdr 명령 입력"
+width = 70
+height = 12
+
+[[keys.command]]
+key = "prefix+z"
+type = "shell"
+command = "$HOME/.config/herdr/bin/center-zoom.sh"
+description = "가운데 정렬 토글(140칸)"
+
+[[keys.command]]
+key = "prefix+alt+z"
+type = "shell"
+command = "$HOME/.config/herdr/bin/center-zoom.sh --pin"
+description = "가운데 정렬 pane을 이 탭에 고정"
+
+[[keys.command]]
+key = "prefix+tab"
+type = "shell"
+command = "$HOME/.config/herdr/bin/yazi-split.sh"
+description = "yazi 50% 분할"
+
+[[keys.command]]
+key = "prefix+v"
+type = "shell"
+command = "$HOME/.config/herdr/bin/open-clipboard-path.sh"
+description = "클립보드 경로를 yazi로 열기"
+
+[[keys.command]]
+key = "prefix+!"
+type = "shell"
+command = "\"$HERDR_BIN_PATH\" pane zoom \"$HERDR_ACTIVE_PANE_ID\" --off >/dev/null 2>&1; \"$HERDR_BIN_PATH\" pane move \"$HERDR_ACTIVE_PANE_ID\" --new-tab --focus"
+description = "pane을 새 탭으로"
+
+[[keys.command]]
+key = "prefix+m"
+type = "popup"
+command = "$HOME/.config/herdr/bin/join-pane-picker.sh"
+description = "다른 탭·space의 pane 가져오기"
+width = 96
+height = 16
+
+[[keys.command]]
+key = "prefix+shift+m"
+type = "popup"
+command = "$HOME/.config/herdr/bin/place-pane.sh"
+description = "탭 배치 고르기(프리셋+전체 나열, 미리보기)"
+width = 104
+height = 20
+
+[[keys.command]]
+key = "prefix+e"
+type = "shell"
+command = "$HOME/.config/herdr/bin/even-layout.sh"
+description = "균등 정렬"
+
+[[keys.command]]
+key = "prefix+/"
+type = "popup"
+command = "$HOME/.config/herdr/bin/keys-cheatsheet.sh"   # fzf 검색 목록(67줄+4, 화면 75줄). 예전 다단은 CHEAT_MODE=cols CHEAT_COLS=2 (116×54)
+description = "단축키 치트시트(전체)"
+width = 100
+height = 72
+
+[ui]
+mouse_scroll_lines = 5
+sidebar_start_collapsed = true
+sidebar_collapsed_mode = "compact"
+status_indicators = "dots"
+show_agent_labels_on_pane_borders = true
+pane_borders = "always"   # 기본 "auto"는 pane이 하나뿐인 탭에 테두리를 안 그려 pane 이름표("제목 · w1:pXX")가 사라진다. "always"는 홀로 있는 pane도 테두리로 감싼다(pane_outer_borders=true 일 때만) (2026-11-29)
+
+# 에이전트 패널 행(2026-09-09): 1줄 = 상태 점·상태 글자·탭·pane ID($pid 는 pane-topic-sync 플러그인이 보고), 2줄 = 세션 제목.
+# ID 를 1줄에 두는 이유: 2줄은 사이드바 폭에서 잘려 "제목 · ID" 의 ID 가 안 보였다(2026-09-09 스크린샷).
+# 워크스페이스 이름은 패널이 이미 space별로 묶여 있어 뺐고, 에이전트 이름(claude)도 정보가 없어 뺐다.
+agent_panel_sort = "spaces"
+[ui.sidebar.agents]
+row_gap = 0
+rows = [["state_icon", "$pid", "state_text"], ["tab"], ["terminal_title_stripped"]]   # 3줄: 상태·ID / 탭 / 세션 제목 — 긴 탭 이름과 ID 가 서로 안 밀어낸다
+
+[ui.sound]
+enabled = false
+
+[ui.toast]
+delivery = "herdr"   # system(osascript)은 맥미니 화면에만 뜨고 SSH 클라이언트에선 안 보인다 → 앱 안 토스트(2026-09-02)
+
+[experimental]
+switch_ascii_input_source_in_prefix = true   # 끄면 prefix 체감 지연이 줄 수 있으나(osascript 호출 의심) 한글 상태에서 단축키가 안 먹어 유지(2026-09-02)
+
+[advanced]
+scrollback_limit_bytes = 20000000
+
+[theme]
+name = "terminal"
+auto_switch = false
+
+[theme.custom]
+# prefix+s(내장 선택창)·사이드바 커서 행 배경. prefix+w 팝업(fzf)은 자체 색(bg+ #3b5bb5)으로 맞춰 둠. catppuccin 기본 #313244는 사이드바 바탕과 거의 같아 안 보인다(2026-09-02).
+selection_bg = "#3b5bb5"
