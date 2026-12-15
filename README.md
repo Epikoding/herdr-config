@@ -11,12 +11,12 @@ prefix는 `Ctrl + Space`입니다.
 | 키 | 하는 일 | 스크립트 |
 |---|---|---|
 | `prefix + z` | 지금 창을 화면 가운데에 140칸 폭으로 놓습니다. 다시 누르면 원래 자리와 크기로 돌아갑니다. | `center-zoom.sh` |
-| `prefix + alt + z` | 가운데에 놓은 창을 그 탭에 고정합니다. | `center-zoom.sh --pin` |
+| `prefix + alt + z` | 가운데에 놓은 창을 새 탭에 고정합니다. | `center-zoom.sh --pin` |
 | `prefix + shift + m` | 탭 안의 창 배치를 목록에서 고릅니다. 고르기 전에 결과를 미리 보여 줍니다. | `place-pane.sh` |
 | `prefix + m` | 다른 탭이나 워크스페이스의 창을 지금 창 옆으로 가져옵니다. | `join-pane-picker.sh` |
 | `prefix + w` | 워크스페이스 목록을 에이전트 상태와 함께 보여 주고 고른 곳으로 이동합니다. | `workspace-picker.sh` |
 | `prefix + /` | 전체 단축키를 검색할 수 있는 목록으로 보여 줍니다. | `keys-cheatsheet.sh` |
-| `prefix + y` | 지금 창의 좌표를 클립보드에 복사합니다. | `copy-pane-id.sh` |
+| `prefix + y` | 지금 창의 번호를 클립보드에 복사합니다. | `copy-pane-id.sh` |
 | `prefix + v` | 복사한 파일 경로를 옆 창의 파일 탐색기로 엽니다. | `open-clipboard-path.sh` |
 | `prefix + tab` | 옆에 파일 탐색기 창을 엽니다. | `yazi-split.sh` |
 | `prefix + e` | 탭 안의 창 크기를 균등하게 맞춥니다. | `even-layout.sh` |
